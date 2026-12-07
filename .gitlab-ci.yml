@@ -1,0 +1,12 @@
+# Публикация приложения на GitLab Pages.
+# Готовая страница лежит в папке public/, собирать ничего не нужно.
+pages:
+  stage: deploy
+  image: alpine:latest
+  script:
+    - echo "Публикуем public/index.html"
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
